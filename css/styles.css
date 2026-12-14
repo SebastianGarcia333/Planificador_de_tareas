@@ -32,7 +32,7 @@ body {
     url('https://images.unsplash.com/photo-1496588152823-86ff7695e68f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center/cover no-repeat fixed;
 }
 
-/* navbar */
+/* Navbar */
 .isla-dinamica-contenedor {
   position: fixed;
   top: 20px;
@@ -54,13 +54,9 @@ body {
   padding: 0.5rem 1rem;
 }
 
-.isla-brand {
-  padding: 0.25rem 0.75rem;
-}
+.isla-brand { padding: 0.25rem 0.75rem; }
 
-.isla-logo-texto {
-  text-shadow: 0 0 8px rgba(var(--morado-rgb), 0.9);
-}
+.isla-logo-texto { text-shadow: 0 0 8px rgba(var(--morado-rgb), 0.9); }
 
 .isla-nav-links a {
   color: rgba(255, 255, 255, 0.8);
@@ -77,9 +73,7 @@ body {
   background-color: var(--vidrio-hover);
 }
 
-.isla-nav-links li.activo a {
-  box-shadow: 0 0 10px rgba(var(--morado-rgb), 0.4);
-}
+.isla-nav-links li.activo a { box-shadow: 0 0 10px rgba(var(--morado-rgb), 0.4); }
 
 .isla-btn-crear {
   background-color: var(--morado);
@@ -98,6 +92,16 @@ body {
   background-color: var(--morado-hover);
   box-shadow: 0 0 10px rgba(var(--morado-rgb), 1),
               0 0 28px rgba(var(--morado-rgb), 0.8);
+}
+
+/* Encabezado de sección */
+.resumen-tareas { color: #a3a3a3; }
+
+.estado-vacio {
+  background-color: var(--vidrio);
+  border: 1px dashed var(--vidrio-borde);
+  border-radius: 16px;
+  color: #b0b0b0;
 }
 
 /* Tarjetas */
@@ -119,61 +123,59 @@ body {
   box-shadow: var(--neon-glow);
 }
 
-.tarjeta-tarea.completada {
-  opacity: 0.55;
-}
+.tarjeta-tarea.completada { opacity: 0.6; }
 
 .tarjeta-tarea.completada .titulo-tarea {
   text-decoration: line-through;
   color: #a3a3a3;
 }
 
-.descripcion-tarea {
-  color: #b0b0b0;
-  font-size: 0.88rem;
-}
+.descripcion-tarea { color: #b0b0b0; font-size: 0.88rem; }
+.fecha-tarea { color: #a3a3a3; }
 
-.fecha-tarea {
-  color: #a3a3a3;
-}
-
-/* Prioridades*/
+/* Prioridades */
 .prioridad-alta {
   background-color: var(--prioridad-alta);
   color: #fff;
   box-shadow: 0 0 10px rgba(var(--morado-rgb), 0.8);
 }
-
-.prioridad-media {
-  background-color: var(--prioridad-media);
-  color: #1a0b2e;
-}
-
-.prioridad-baja {
-  background-color: var(--prioridad-baja);
-  color: #2a1245;
-}
+.prioridad-media { background-color: var(--prioridad-media); color: #1a0b2e; }
+.prioridad-baja { background-color: var(--prioridad-baja); color: #2a1245; }
 
 /* Estados */
-.tarjeta-tarea .bg-secondary {
-  background-color: var(--estado-por-hacer) !important;
-}
+.estado-porhacer { background-color: var(--estado-por-hacer); color: #fff; }
 
-.tarjeta-tarea .bg-warning {
-  background-color: var(--estado-progreso) !important;
+.estado-progreso {
+  background-color: var(--estado-progreso);
   color: #1a0b2e;
   box-shadow: 0 0 10px rgba(var(--morado-rgb), 0.7);
 }
 
-.tarjeta-tarea .bg-success {
-  background-color: var(--estado-completada) !important;
+.estado-done {
+  background-color: var(--estado-completada);
   color: #E0CCFF;
   border: 1px solid rgba(var(--morado-rgb), 0.5);
 }
 
-/* ---------- Modal ---------- */
+.etiqueta-vencida {
+  background-color: rgba(255, 77, 109, 0.2);
+  color: #ff8fa3;
+  border: 1px solid rgba(255, 77, 109, 0.5);
+}
+
+/* Botones de tarjeta */
+.tarjeta-tarea .btn-success {
+  background-color: var(--morado);
+  border-color: var(--morado);
+}
+.tarjeta-tarea .btn-success:hover {
+  background-color: var(--morado-hover);
+  border-color: var(--morado-hover);
+}
+
+/* Modal */
 .contenedor-modal {
-  background-color: var(--vidrio);
+  background-color: rgba(24, 14, 38, 0.92);
   backdrop-filter: var(--vidrio-blur);
   -webkit-backdrop-filter: var(--vidrio-blur);
   border: 1px solid rgba(var(--morado-rgb), 0.7);
@@ -190,9 +192,7 @@ body {
   color-scheme: dark;
 }
 
-.contenedor-modal .form-control::placeholder {
-  color: rgba(255, 255, 255, 0.45);
-}
+.contenedor-modal .form-control::placeholder { color: rgba(255, 255, 255, 0.45); }
 
 .contenedor-modal .form-control:focus,
 .contenedor-modal .form-select:focus {
@@ -201,12 +201,10 @@ body {
   box-shadow: 0 0 10px rgba(var(--morado-rgb), 0.7);
 }
 
-.contenedor-modal .form-select option {
-  background-color: #1d1d1d;
-}
+.contenedor-modal .form-select option { background-color: #1d1d1d; }
 
-.form-check-input:checked {
-  background-color: var(--morado);
-  border-color: var(--morado);
-  box-shadow: 0 0 8px rgba(var(--morado-rgb), 0.9);
+/* Responsive: la isla de navegación en pantallas pequeñas */
+@media (max-width: 575.98px) {
+  .isla-dinamica { flex-direction: column; gap: 0.5rem; border-radius: 24px; }
+  body { padding-top: 140px; }
 }
