@@ -24,6 +24,8 @@
           <li><a href="#">Completadas</a></li>
         </ul>
 
+        <button type="button" class="btn btn-vidrio btn-vista" id="btnVista"></button>
+
         <button class="btn isla-btn-crear" id="btnNuevaTarea" data-bs-toggle="modal" data-bs-target="#modalNuevaTarea">
           + Nueva Tarea
         </button>
@@ -31,6 +33,54 @@
 
     </div>
   </header>
+
+  <!-- Panel lateral de proyectos -->
+  <aside class="panel-lateral panel-proyectos" id="panelProyectos" aria-label="Proyectos">
+    <button type="button" class="panel-toggle" id="panelToggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      </svg>
+      <span>Proyectos</span>
+    </button>
+
+    <div class="panel-contenido">
+      <ul class="lista-proyectos" id="listaProyectos"></ul>
+
+      <form class="form-proyecto" id="formProyecto" novalidate>
+        <input type="text" class="form-control form-control-sm input-vidrio" id="inputProyecto" placeholder="Nuevo proyecto" maxlength="40" aria-label="Nombre del nuevo proyecto">
+        <button type="submit" class="btn btn-sm btn-vidrio" aria-label="Agregar proyecto">+</button>
+      </form>
+      <p class="mensaje-proyecto" id="mensajeProyecto" role="alert"></p>
+    </div>
+  </aside>
+
+  <!-- Panel lateral de calendario -->
+  <aside class="panel-lateral panel-calendario" id="panelCalendario" aria-label="Calendario">
+    <button type="button" class="panel-toggle" id="calToggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+      </svg>
+      <span>Calendario</span>
+    </button>
+
+    <div class="panel-contenido">
+      <div class="cal-tabs">
+        <button type="button" class="cal-tab" data-cal-vista="dia">Día</button>
+        <button type="button" class="cal-tab" data-cal-vista="semana">Semana</button>
+        <button type="button" class="cal-tab" data-cal-vista="mes">Mes</button>
+        <button type="button" class="cal-tab" data-cal-vista="anio">Año</button>
+      </div>
+
+      <div class="cal-nav">
+        <button type="button" class="btn btn-vidrio cal-flecha" data-cal-nav="prev" aria-label="Anterior">‹</button>
+        <span class="cal-titulo" id="calTitulo" aria-live="polite"></span>
+        <button type="button" class="btn btn-vidrio cal-flecha" data-cal-nav="next" aria-label="Siguiente">›</button>
+        <button type="button" class="btn btn-vidrio cal-hoy" data-cal-nav="hoy">Hoy</button>
+      </div>
+
+      <div id="calCuerpo"></div>
+    </div>
+  </aside>
 
   <!-- Contenido -->
   <main class="container py-4">
@@ -92,19 +142,27 @@
               </div>
             </div>
 
-            <div class="mb-3">
-              <label for="newTaskPriority" class="form-label">Prioridad *</label>
-              <select class="form-select" id="newTaskPriority">
-                <option value="" selected disabled>Seleccionar...</option>
-                <option value="Alta">Alta</option>
-                <option value="Media">Media</option>
-                <option value="Baja">Baja</option>
-              </select>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="newTaskPriority" class="form-label">Prioridad *</label>
+                <select class="form-select" id="newTaskPriority">
+                  <option value="" selected disabled>Seleccionar...</option>
+                  <option value="Alta">Alta</option>
+                  <option value="Media">Media</option>
+                  <option value="Baja">Baja</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="newTaskProject" class="form-label">Proyecto</label>
+                <select class="form-select" id="newTaskProject">
+                  <option value="">Sin proyecto</option>
+                </select>
+              </div>
             </div>
 
             <div class="modal-footer border-top-0 px-0 pb-0">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-              <button type="submit" class="btn isla-btn-crear" id="btnGuardar">Guardar Tarea</button>
+              <button type="button" class="btn btn-vidrio" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-vidrio btn-vidrio-primario" id="btnGuardar">Guardar Tarea</button>
             </div>
           </form>
 

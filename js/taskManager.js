@@ -30,9 +30,12 @@ class TaskManager {
   constructor(currentId = 0) {
     this.tasks = [];
     this.currentId = currentId;
+    this.projects = [];
+    this.currentProjectId = 0;
   }
 
-  addTask(name, description, dueDate, status = 'PORHACER', priority = 'Media') {
+  // ---------- Tareas ----------
+  addTask(name, description, dueDate, status = 'PORHACER', priority = 'Media', projectId = null) {
     this.currentId++;
     const task = {
       id: this.currentId,
@@ -40,7 +43,8 @@ class TaskManager {
       description: description,
       dueDate: dueDate,
       status: status,
-      priority: priority
+      priority: priority,
+      projectId: projectId
     };
     this.tasks.push(task);
     return task;
@@ -97,32 +101,72 @@ class TaskManager {
     return localStorage.getItem('tasks') === null;
   }
 
-  createTaskHtml(id, name, description, dueDate, status, priority) {
+  // ---------- Proyectos ----------
+  addProject(name) {
+    this.currentProjectId++;
+    const project = { id: this.currentProjectId, name: name };
+    this.projects.push(project);
+    return project;
+  }
+
+  getProjectById(projectId) {
+    return this.projects.find((project) => project.id === projectId);
+  }
+
+  deleteProject(projectId) {
+    this.projects = this.projects.filter((project) => project.id !== projectId);
+    // las tareas del proyecto eliminado se conservan, sin proyecto
+    for (let task of this.tasks) {
+      if (task.projectId === projectId) {
+        task.projectId = null;
+      }
+    }
+  }
+
+  saveProjects() {
+    localStorage.setItem('projects', JSON.stringify(this.projects));
+    localStorage.setItem('currentProjectId', String(this.currentProjectId));
+  }
+
+  loadProjects() {
+    const projectsJson = localStorage.getItem('projects');
+    if (projectsJson) {
+      this.projects = JSON.parse(projectsJson);
+    }
+    const currentProjectId = localStorage.getItem('currentProjectId');
+    if (currentProjectId) {
+      this.currentProjectId = Number(currentProjectId);
+    }
+  }
+
+  // ---------- Render ----------
+  createTaskHtml(id, name, description, dueDate, status, priority, projectName = '') {
     const estado = ESTADOS[status] || ESTADOS.PORHACER;
     const completada = status === 'DONE';
     const vencida = !completada && dueDate && dueDate < hoyISO();
-    const textoBoton = completada ? 'Reabrir' : 'Mark As Done';
-    const claseBoton = completada ? 'btn-outline-light' : 'btn-success';
+    const textoBoton = completada ? 'Reabrir' : 'Marcar como hecha';
 
     return `
       <div class="col">
-        <article class="card tarjeta-tarea h-100 p-3 ${completada ? 'completada' : ''}" data-task-id="${id}">
-          <div class="card-body p-0 d-flex flex-column gap-2">
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="badge prioridad-${escapeHtml(priority).toLowerCase()}">${escapeHtml(priority)}</span>
+        <article class="card tarjeta-tarea tarjeta-${escapeHtml(priority).toLowerCase()} h-100 p-3 ${completada ? 'completada' : ''}" data-task-id="${id}">
+          <div class="card-body p-0 cuerpo-tarea">
+            <div class="cabecera-tarea">
+              <span class="proyecto-tarea">${escapeHtml(projectName)}</span>
               <span class="badge ${estado.clase}">${estado.texto}</span>
             </div>
-            <h3 class="titulo-tarea h5 mt-2">${escapeHtml(name)}</h3>
-            <p class="descripcion-tarea">${escapeHtml(description)}</p>
-            <div class="mt-auto pt-2 border-top">
-              <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="contenido-tarea">
+              <h3 class="titulo-tarea h5">${escapeHtml(name)}</h3>
+              <p class="descripcion-tarea">${escapeHtml(description)}</p>
+            </div>
+            <div class="pie-tarea">
+              <div class="fecha-fila">
                 <span class="fecha-tarea small">Vence: ${formatearFecha(dueDate)}</span>
                 ${vencida ? '<span class="badge etiqueta-vencida">Vencida</span>' : ''}
               </div>
-              <div class="d-flex gap-2">
-                <button class="done-button btn btn-sm ${claseBoton}">${textoBoton}</button>
-                <button class="edit-button btn btn-sm btn-outline-light">Editar</button>
-                <button class="delete-button btn btn-sm btn-danger ms-auto">Eliminar</button>
+              <div class="acciones-tarea">
+                <button class="done-button btn btn-sm btn-vidrio">${textoBoton}</button>
+                <button class="edit-button btn btn-sm btn-vidrio">Editar</button>
+                <button class="delete-button btn btn-sm btn-vidrio btn-vidrio-peligro">Eliminar</button>
               </div>
             </div>
           </div>
@@ -130,10 +174,12 @@ class TaskManager {
       </div>`;
   }
 
-  // filtro: 'Todas' | 'Pendientes' | 'Completadas'
-  render(filtro = 'Todas') {
+  // filtro: 'Todas' | 'Pendientes' | 'Completadas'; proyectoId: null = todos los proyectos
+  render(filtro = 'Todas', proyectoId = null) {
     const lista = document.querySelector('#tasksList');
-    const visibles = this.tasks
+    const delProyecto = this.tasks.filter((t) => proyectoId === null || t.projectId === proyectoId);
+
+    const visibles = delProyecto
       .filter((t) => {
         if (filtro === 'Pendientes') return t.status !== 'DONE';
         if (filtro === 'Completadas') return t.status === 'DONE';
@@ -155,12 +201,17 @@ class TaskManager {
         </div>`;
     } else {
       lista.innerHTML = visibles
-        .map((t) => this.createTaskHtml(t.id, t.name, t.description, t.dueDate, t.status, t.priority || 'Media'))
+        .map((t) => {
+          const proyecto = this.getProjectById(t.projectId);
+          return this.createTaskHtml(
+            t.id, t.name, t.description, t.dueDate, t.status, t.priority || 'Media', proyecto ? proyecto.name : ''
+          );
+        })
         .join('');
     }
 
-    const hechas = this.tasks.filter((t) => t.status === 'DONE').length;
+    const hechas = delProyecto.filter((t) => t.status === 'DONE').length;
     document.querySelector('#resumenTareas').textContent =
-      `${this.tasks.length - hechas} pendientes · ${hechas} completadas`;
+      `${delProyecto.length - hechas} pendientes · ${hechas} completadas`;
   }
 }
